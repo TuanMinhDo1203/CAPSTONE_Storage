@@ -1,0 +1,101 @@
+{
+  "phase": "E5",
+  "manifest_sha256": "d188f8382ddf368fccc19422046b85bb11943b0e2d8fa6eb18f4dba53a56a768",
+  "bright_detector_sha256": "3418bd0f5a75c8dbb0ceb980d050bf79d0938af35d0af24193b90fb6fb3c3ec8",
+  "ultralytics": "8.4.100",
+  "gamma": 0.4,
+  "clahe_clip": 2,
+  "clahe_grid": [
+    8,
+    8
+  ],
+  "test_pairs": 400,
+  "scores": {
+    "raw": {
+      "ap50_95": 0.23280665024804117,
+      "ap50": 0.3614648963224669,
+      "precision": 0.6897926512508981,
+      "recall": 0.31219224048284877,
+      "speed_ms_per_image": {
+        "preprocess": 0.09344936500042422,
+        "inference": 0.7824626650003097,
+        "loss": 0.0007098400001837035,
+        "postprocess": 0.299370107499044
+      }
+    },
+    "gray": {
+      "ap50_95": 0.20804468560842748,
+      "ap50": 0.3237632554901882,
+      "precision": 0.6358095099744829,
+      "recall": 0.2854869939264082,
+      "speed_ms_per_image": {
+        "preprocess": 0.08514802499860252,
+        "inference": 0.5077718224998762,
+        "loss": 0.0006894875014040736,
+        "postprocess": 0.3000373899993747
+      }
+    },
+    "gamma": {
+      "ap50_95": 0.32763908511405937,
+      "ap50": 0.5004091674835326,
+      "precision": 0.8090723128136657,
+      "recall": 0.4119877069276304,
+      "speed_ms_per_image": {
+        "preprocess": 0.08947094499973218,
+        "inference": 0.5158891299987545,
+        "loss": 0.0007278199987581502,
+        "postprocess": 0.3086193350003441
+      }
+    },
+    "clahe": {
+      "ap50_95": 0.32854521234196843,
+      "ap50": 0.49965660445003784,
+      "precision": 0.7569914918665337,
+      "recall": 0.4367475862157423,
+      "speed_ms_per_image": {
+        "preprocess": 0.09053058749884713,
+        "inference": 0.5005790550004008,
+        "loss": 0.0006872374999034037,
+        "postprocess": 0.30684599500006016
+      }
+    },
+    "mono_gamma_clahe": {
+      "ap50_95": 0.33568400087763967,
+      "ap50": 0.5032293839975057,
+      "precision": 0.7709084666209798,
+      "recall": 0.42717682747165586,
+      "speed_ms_per_image": {
+        "preprocess": 0.08838280500043538,
+        "inference": 0.5142174325010274,
+        "loss": 0.0007080499995026912,
+        "postprocess": 0.31322474500029784
+      }
+    }
+  },
+  "transform_cost": {
+    "raw": null,
+    "gray": {
+      "median_ms": 0.44707949999999996,
+      "p95_ms": 0.600176,
+      "scope": "CPU transform only, native resolution, excluding decode/encode"
+    },
+    "gamma": {
+      "median_ms": 0.7837810000000001,
+      "p95_ms": 0.8096923,
+      "scope": "CPU transform only, native resolution, excluding decode/encode"
+    },
+    "clahe": {
+      "median_ms": 12.598368,
+      "p95_ms": 12.9402933,
+      "scope": "CPU transform only, native resolution, excluding decode/encode"
+    },
+    "mono_gamma_clahe": {
+      "median_ms": 4.2600185,
+      "p95_ms": 4.65155695,
+      "scope": "CPU transform only, native resolution, excluding decode/encode"
+    }
+  },
+  "caveat": "Visible-RGB appearance proxy only. No measured NIR, no thermal imaging; no Test-based tuning.",
+  "pipeline_inference": "YOLO speed only; no end-to-end timing",
+  "E1_parity": true
+}

@@ -1,0 +1,17 @@
+dataset,phase,experiment,method,enhancer,detector_name,detector_train_domain,test_domain,seed,psnr,ssim,lpips,map50_95,map50,precision,recall,result_status,note
+LOD,E0,E0,baseline,none,yolo11n,RGB-normal train,RGB-normal test,42,,,,0.5805,0.8232,0.8475,0.7361,FINAL,Bright-domain detector baseline
+LOD,E1,E1,baseline,none,yolo11n (D_B),RGB-normal train,RGB-dark test,42,,,,0.2328,0.3615,0.6898,0.3122,FINAL,Frozen D_B degradation baseline
+LOD,E2,E2-CPGA,cpga_stable,CPGA-Stable,yolo11n (D_B),RGB-normal train,CPGA-Stable(RGB-dark test),42,20.1881,0.5929,0.5404,0.3931,0.5947,0.7486,0.5187,FINAL,Frozen D_B
+LOD,E2,E2-IAT,iat,IAT,yolo11n (D_B),RGB-normal train,IAT(RGB-dark test),42,19.9995,0.5651,0.5475,0.3941,0.6007,0.7810,0.5096,FINAL,Frozen D_B
+LOD,E2,E2-LYT-Net,lyt_net,LYT-Net,yolo11n (D_B),RGB-normal train,LYT-Net(RGB-dark test),42,17.4269,0.5587,0.6519,0.3846,0.5920,0.7874,0.5014,REPORTED,Result supplied in consolidated project table
+LOD,E2,E2-MultiNex,multinex,MultiNex,yolo11n (D_B),RGB-normal train,MultiNex(RGB-dark test),42,17.4225,0.5643,0.4803,0.3980,0.5953,0.7641,0.5158,REPORTED,Result supplied in consolidated project table
+LOD,E2,E2-Retinexformer,retinexformer,Retinexformer,yolo11n (D_B),RGB-normal train,Retinexformer(RGB-dark test),42,19.3431,0.6152,0.4245,0.4762,0.7156,0.8266,0.6077,REPORTED,Result supplied in consolidated project table
+LOD,E2,E2-YUV-30K,yuv_30k,YUV-30K,yolo11n (D_B),RGB-normal train,YUV-30K(RGB-dark test),42,13.3861,0.4852,0.7622,0.2436,0.3767,0.6781,0.3206,REPORTED,Result supplied in consolidated project table
+LOD,E2,E2-CPGA-P4,cpga_p4_align,CPGA-Stable + P4 Alignment,yolo11n (D_B),RGB-normal train,CPGA-P4(RGB-dark test),42,20.3421435475,0.5952990885,0.5307951210,0.4145968864,0.6267268796,0.7606043452,0.5495755661,FINAL,50/50 epochs; best LLIE checkpoint epoch 39
+LOD,E3,E3,baseline,none,yolo11n (D_L),RGB-dark train,RGB-dark test,42,,,,0.5024,0.7548,0.8473,0.6448,FINAL,Raw-dark specialized detector
+LOD,E4,E4-CPGA,cpga_stable,CPGA-Stable,yolo11n (D_E_CPGA),CPGA(RGB-dark train),CPGA(RGB-dark test),42,20.1881,0.5929,0.5404,0.5114,0.7577,0.8227,0.6691,FINAL,Enhanced-domain specialized detector
+LOD,E4,E4-IAT,iat,IAT,yolo11n (D_E_IAT),IAT(RGB-dark train),IAT(RGB-dark test),42,19.9995,0.5651,0.5475,0.5096,0.7591,0.8422,0.6725,FINAL,Enhanced-domain specialized detector
+LOD,E4,E4-LYT-Net,lyt_net,LYT-Net,yolo11n,LYT-Net(RGB-dark train),LYT-Net(RGB-dark test),42,17.4269,0.5587,0.6519,0.5030,0.7446,0.7900,0.6495,REPORTED,Result supplied in consolidated project table
+LOD,E4,E4-MultiNex,multinex,MultiNex,yolo11n,MultiNex(RGB-dark train),MultiNex(RGB-dark test),42,17.4225,0.5643,0.4803,0.4995,0.7466,0.8441,0.6441,REPORTED,Result supplied in consolidated project table
+LOD,E4,E4-Retinexformer,retinexformer,Retinexformer,yolo11n,Retinexformer(RGB-dark train),Retinexformer(RGB-dark test),42,19.3431,0.6152,0.4245,0.5166,0.7599,0.8414,0.6671,REPORTED,Result supplied in consolidated project table
+LOD,E4,E4-YUV-30K,yuv_30k,YUV-30K,yolo11n,YUV-30K(RGB-dark train),YUV-30K(RGB-dark test),42,13.3861,0.4852,0.7622,0.5167,0.7694,0.8227,0.6782,REPORTED,Result supplied in consolidated project table

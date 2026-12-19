@@ -1,0 +1,5 @@
+.env
+.env.*
+*.cookie
+node_modules/
+__pycache__/

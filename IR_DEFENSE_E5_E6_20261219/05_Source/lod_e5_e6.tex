@@ -1,0 +1,85 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{booktabs,graphicx}
+\setlength{\parindent}{0pt}
+\begin{document}
+\section*{LOD: monochrome proxies and synthetic NIR}
+\textbf{Protocol.} LOD Test-400, 8 classes. E0, E1 and E5 use the same frozen
+bright-trained YOLO11n. The bright-derived rows are privileged-input controls,
+not dark-input deployment candidates. All transformations start from RGB:
+none is a measurement of real infrared.
+
+\medskip
+\textbf{Dark-input evaluation (frozen detector)}
+\smallskip
+
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Input & AP50--95 & AP50 & P & R & Prep. & E2E \\
+ & \% & \% & \% & \% & ms & ms \\
+\midrule
+\input{dark_rows.tex}
+\end{tabular}
+
+\medskip
+\textbf{Bright-input controls (same frozen detector)}
+\smallskip
+
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Input & AP50--95 & AP50 & P & R & Prep. & E2E \\
+ & \% & \% & \% & \% & ms & ms \\
+\midrule
+\input{bright_rows.tex}
+\end{tabular}
+
+\medskip
+\textbf{Detector adaptation and project references}
+\smallskip
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Pipeline & AP50--95 (\%) & AP50 (\%) \\
+\midrule
+E2: Original RetinexFormer + L1, frozen & 47.75 & 71.23 \\
+E2: Original RetinexFormer + PKD-P3, frozen & 50.45 & 75.06 \\
+Final FRU-W36, frozen & 50.24 & 74.84 \\
+E3: YOLO11n trained on raw dark images & 50.24 & 75.48 \\
+E4: YOLO11n trained on CPGA-Stable outputs & 51.14 & 75.77 \\
+E4: YOLO11n trained on IAT outputs & 50.96 & 75.91 \\
+E6: YOLO11n trained on the E5 monochrome proxy & \textbf{50.04} & \textbf{75.16} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Interpretation.} E6 improves on frozen E5 by 16.48 percentage points
+of AP50--95, but is 0.20 points below E3. This single run does not establish equivalence.
+The transform was selected using E5 Test-400, then evaluated on the same split
+in E6; the comparison is exploratory. The E6 checkpoint itself was selected on
+validation fitness. E6 took 15 min 13 s for 50 epochs, with P/R of 76.31/68.21\%.
+
+\medskip
+\textbf{Timing.} Values are batch-one medians on RTX PRO 6000 Blackwell from
+decoded input in memory to CPU boxes, excluding disk I/O. Preprocessing includes
+Pix2Next generation where applicable. E6 median/P95 end-to-end is 9.47/10.42 ms.
+Detector metrics use the existing evaluation protocols, separate from profiling.
+
+\clearpage
+\section*{Frozen-detector results}
+\includegraphics[width=\linewidth]{e5_ap.pdf}
+
+\medskip
+Figure 1. AP50--95 on the same 400 LOD Test IDs. Both Pix2Next checkpoints
+underperformed raw RGB under frozen detection for dark inputs, and both
+underperformed the unconverted bright reference for bright inputs. Effects of
+256-by-256 resizing and modality translation are not isolated here.
+
+\clearpage
+\section*{Qualitative pilot}
+\includegraphics[width=\linewidth]{pilot_gallery.png}
+
+\medskip
+Figure 2. Existing matched RGB/Pix2Next pilot panels and the Ishizu-style
+failure case. The Ishizu-style mask is approximate and has no detection AP.
+Visual panels are for diagnosis, not spectral validation.
+\end{document}
